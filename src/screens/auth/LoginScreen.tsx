@@ -19,6 +19,7 @@ import AppButton from '../../components/common/AppButton';
 import AppInput from '../../components/common/AppInput';
 import { LoginScreenProps } from '../../navigation/types';
 import { generateJWT, generateRefreshToken } from '../../utils/jwt';
+import { findDummyUser } from '../../data/dummyUsers';
 
 const loginSchema = yup.object({
   email: yup.string().email('Invalid email format').required('Email is required'),
@@ -50,6 +51,11 @@ const LoginScreen: React.FC<LoginScreenProps> = () => {
     setIsLoading(true);
     setServerError(null);
     try {
+      const user = findDummyUser(data.email, data.password);
+      if (!user) {
+        setServerError('Invalid email or password.');
+        return;
+      }
       const token = generateJWT(data.email);
       const refreshToken = generateRefreshToken(data.email);
       await login(token, refreshToken, data.email);
@@ -67,7 +73,7 @@ const LoginScreen: React.FC<LoginScreenProps> = () => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Text style={[styles.logo, { color: colors.primary }]}>WOM Finance</Text>
+          <Text style={[styles.logo, { color: colors.primarySecondary }]}>WOM Finance</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Technical Test</Text>
         </View>
 
