@@ -4,6 +4,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useTheme } from '../../hooks/useTheme';
 import { Spacing, FontSize } from '../../constants/spacing';
 import { Product } from '../../types/product';
+import { formatCurrency } from '@utils/helpers';
 
 interface ProductCardProps {
   product: Product;
@@ -12,8 +13,6 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
   const { colors } = useTheme();
-
-  const discountedPrice = product.price * (1 - product.discountPercentage / 100);
 
   return (
     <TouchableOpacity
@@ -25,7 +24,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
         <Image source={{ uri: product.thumbnail }} style={styles.thumbnail} resizeMode="cover" />
         {product.discountPercentage > 0 && (
           <View style={[styles.discountBadge, { backgroundColor: colors.error }]}>
-            <Text style={styles.discountText}>-{Math.round(product.discountPercentage)}%</Text>
+            <Text style={styles.discountText}>-{product.discountPercentage}%</Text>
           </View>
         )}
       </View>
@@ -40,19 +39,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
         </Text>
 
         <View style={styles.ratingRow}>
-          <Ionicons name="star" size={11} color="#F59E0B" />
-          <Text style={[styles.rating, { color: colors.textSecondary }]}>
-            {product.rating.toFixed(1)}
-          </Text>
+          <Ionicons name="star" size={11} color={colors.warning} />
+          <Text style={[styles.rating, { color: colors.textSecondary }]}>{product.rating}</Text>
         </View>
 
         <View style={styles.priceRow}>
-          <Text style={[styles.price, { color: colors.text }]}>${discountedPrice.toFixed(2)}</Text>
-          {product.discountPercentage > 0 && (
-            <Text style={[styles.originalPrice, { color: colors.textSecondary }]}>
-              ${product.price.toFixed(2)}
-            </Text>
-          )}
+          <Text style={[styles.price, { color: colors.text }]}>
+            {formatCurrency(product.price, 'USD')}
+          </Text>
         </View>
       </View>
     </TouchableOpacity>

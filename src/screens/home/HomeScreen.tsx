@@ -85,7 +85,12 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     <FlatList
       data={products}
       keyExtractor={(item) => item.id.toString()}
-      renderItem={({ item }) => <ProductCard product={item} />}
+      renderItem={({ item }) => (
+          <ProductCard
+            product={item}
+            onPress={() => navigation.navigate('ProductDetail', { id: item.id })}
+          />
+        )}
       numColumns={2}
       contentContainerStyle={[styles.list, { backgroundColor: colors.background }]}
       style={{ backgroundColor: colors.background }}

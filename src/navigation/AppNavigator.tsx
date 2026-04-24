@@ -6,6 +6,7 @@ import { useTheme } from '../hooks/useTheme';
 import AuthNavigator from './AuthNavigator';
 import HomeScreen from '../screens/home/HomeScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
+import ProductDetailScreen from '../screens/product/ProductDetailScreen';
 import LoadingView from '../components/common/LoadingView';
 import { AppStackParamList, RootStackParamList } from './types';
 
@@ -25,6 +26,7 @@ const AppStackNavigator: React.FC = () => {
     >
       <AppStack.Screen name="Home" component={HomeScreen} options={{ title: 'WOM Finance' }} />
       <AppStack.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profile' }} />
+      <AppStack.Screen name="ProductDetail" component={ProductDetailScreen} options={{ title: 'Product Detail' }} />
     </AppStack.Navigator>
   );
 };
